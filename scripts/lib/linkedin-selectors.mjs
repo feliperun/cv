@@ -25,8 +25,10 @@ export function profileUrl(vanity, lang) {
 // global-nav classes are gone and the edit pencils are <a> elements, not
 // <button>s — the hrefs are the stable hook.
 export const selectors = {
-  // Signal that we are logged in: the global-nav "Me" menu button.
-  loggedIn: (page) => page.getByRole("button", { name: /^me$/i }).first(),
+  // Signal that we are logged in: the global-nav "Me" menu button. Its
+  // accessible name was "Me" until late 2026; the redesigned nav labels it
+  // "<Full Name> Me" (seen 2026-12-02), so match "Me" as the last word.
+  loggedIn: (page) => page.getByRole("button", { name: /(^|\s)me$/i }).first(),
 
   // Top-card edit pencil: an <a> to /edit/intro/ (opens the intro modal).
   editIntroButton: (page) =>
