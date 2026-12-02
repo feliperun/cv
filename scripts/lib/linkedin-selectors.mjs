@@ -57,6 +57,16 @@ export const selectors = {
   saveButton: (page) => page.getByRole("button", { name: /^save$/i }).first(),
   dialog: (page) => page.locator('div[role="dialog"]').first(),
 
+  // After saving the primary intro, LinkedIn (since late 2026) asks "Do you
+  // also want to update your secondary language profile?". Left open, it eats
+  // the next step: the About text landed in the headline field (2026-12-02).
+  secondaryProfilePromptDismiss: (page) => page.getByRole("button", { name: /^no thanks$/i }).first(),
+
+  // Intro modal City <select> (primary profile only). Saving the intro has
+  // twice reset it to "Greater Florianopolis", which shows the top card as
+  // just "Brazil"; the sync puts back the value the modal opened with.
+  cityField: (page) => page.getByLabel(/^city/i).first(),
+
   // Secondary-language: inside the intro edit modal LinkedIn offers a
   // "profile language" / "add profile in another language" control. This is the
   // uncertain part — confirm the exact control name during live validation.

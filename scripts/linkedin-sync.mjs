@@ -162,12 +162,32 @@ async function editField(page, lang, field, value, { apply }) {
     return { field, status: seen ? "dry-ok" : "dry-selector-miss" };
   }
 
+  // The intro modal's City <select> (primary profile only) can come back
+  // reset after a save, so remember the value it opened with and put it back.
+  const city =
+    field === "headline" ? await selectors.cityField(page).inputValue({ timeout: 2000 }).catch(() => null) : null;
+
   await setFieldValue(page, fieldLoc, value);
+  if (city) await selectors.cityField(page).selectOption(city, { timeout: 5000 }).catch(() => {});
   await selectors.saveButton(page).click({ timeout: 15000 });
-  // Confirm the modal actually closed — a validation error keeps it open.
-  await selectors.dialog(page).waitFor({ state: "hidden", timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(2500);
+  // Saving the primary intro may raise "also update your secondary language
+  // profile?"; the PT pass handles that profile, so decline.
+  const prompt = selectors.secondaryProfilePromptDismiss(page);
+  if (await prompt.isVisible().catch(() => false)) await prompt.click().catch(() => {});
+  // Confirm the modal actually closed — a validation error keeps it open.
+  const closed = await selectors
+    .dialog(page)
+    .waitFor({ state: "hidden", timeout: 15000 })
+    .then(() => true)
+    .catch(() => false);
+  await page.waitForTimeout(1500);
   await screenshot(page, `${tag}-saved`);
+  if (!closed) {
+    await page.keyboard.press("Escape").catch(() => {});
+    log(`  ! ${tag}: the edit modal stayed open after Save (validation error?) — not applied.`);
+    return { field, status: "save-failed" };
+  }
   log(`  ✓ ${tag}: applied (${value.length} chars).`);
   return { field, status: "applied" };
 }
