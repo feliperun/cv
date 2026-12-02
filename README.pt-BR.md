@@ -10,7 +10,7 @@ Florianópolis, SC, Brasil
 
 ## Perfil
 
-Engenheiro sênior com quase 20 anos levando produtos da descoberta à produção, a maioria em saúde, onde software precisa ser confiável e auditável. Hoje construo agentes com LLMs que rodam em produção, incluindo um assistente interno usado por 43 pessoas de seis áreas. Na prova de conceito de um dispositivo médico classe II, meus coding agents consultam os 170 requisitos regulatórios do produto antes de cada mudança e param em qualquer conflito, sem abrir mão de nenhum. Em 2026, mergeei 565 pull requests em 35 repositórios em Rust, TypeScript e Python, a maior parte escrita por agentes, sob testes e CI.
+Engenheiro sênior com quase 20 anos levando produtos da descoberta à produção, a maioria em saúde, onde software precisa ser confiável e auditável. Trabalho agent-first. Na Micromed, construí um assistente interno com LLM usado por 43 pessoas de seis áreas e conduzi a prova de conceito que levou à aprovação da nova arquitetura híbrida e offline-first da empresa. Em 2026, mergeei 852 pull requests em 47 repositórios, principalmente em Rust e TypeScript, a maior parte escrita por agentes, sob testes e CI.
 
 Antes de voltar ao trabalho hands-on, fui fundador, CTO e Head of Engineering. Liderei o Coreum na Micromed, destaque em um [case do Google Cloud](https://cloud.google.com/customers/micromed): redução de mais de 50% no custo de infraestrutura, carregamento de exames de 2 s para 200 ms e migração de 20 TB com 3 horas de indisponibilidade.
 
@@ -30,17 +30,17 @@ Construí um app bilíngue que executa um modelo existente de idade óssea no na
 
 ### Faberun · Entrega verificada com coding agents
 
-Criei um runtime que transforma planos de implementação em grafos persistentes de tarefas, com dependências, worktrees Git isoladas, retentativas e verificações de integração. Combina testes determinísticos com revisão independente entre provedores de modelos e registra uso e custo por execução. Retoma campanhas entre sessões e ferramentas, incluindo Claude Code e Codex.
+Criei um runtime que transforma planos de implementação em grafos persistentes de tarefas, com dependências, worktrees Git isoladas, retentativas e verificações de integração. Um revisor de outro provedor ataca cada plano antes de rodar, e cada execução registra uso e custo, para medir qual modelo serve a cada tarefa. Retoma campanhas entre sessões e ferramentas, incluindo Claude Code e Codex.
 
 **JavaScript / Node.js · Git · Orquestração por CLI** · [github.com/feliperun/faberun](https://github.com/feliperun/faberun)
 
 ### agent-belt · Voz e hardware no trabalho com agentes
 
-Construí um daemon nativo para macOS que conecta um teclado HID programável, transcrição por voz e sessões de coding agents. Prioriza agentes aguardando decisão, exibe custo e estado das sessões e inicia agentes locais ou remotos por voz. Inclui ferramentas para worktrees isoladas e sessões tmux entre máquinas.
+Construí um daemon nativo para macOS que conecta um teclado HID programável, transcrição por voz e sessões de coding agents. Prioriza agentes aguardando decisão, mostra estado, custo e resumo de cada sessão e inicia agentes locais ou remotos por voz. Inclui ferramentas para worktrees isoladas e sessões tmux entre máquinas.
 
 **Zig · APIs do macOS · Deepgram · tmux** · [github.com/feliperun/agent-belt](https://github.com/feliperun/agent-belt)
 
-Outros projetos: [md.html](https://github.com/feliperun/md.html), documentos Markdown portáteis e auto-contidos em Rust; [phai](https://github.com/feliperun/phai), agente de finanças pessoais em Rust; [cueme](https://github.com/feliperun/cueme), copilot de conversas em Swift nativo; [create-openclaw-agent](https://github.com/feliperun/create-openclaw-agent), deploy em nuvem de um assistente self-hosted. Todos criados em 2026, a maioria como aprendizado prático; ainda em estágio inicial e em evolução.
+Outros projetos: [md.html](https://github.com/feliperun/md.html), documentos Markdown portáteis e auto-contidos em Rust; [phai](https://github.com/feliperun/phai), agente de finanças pessoais em Rust; [rec](https://github.com/feliperun/rec), gravador de terminal em Zig que transcreve reuniões e reconhece quem fala; [cueme](https://github.com/feliperun/cueme), copilot de conversas em Swift nativo; [create-openclaw-agent](https://github.com/feliperun/create-openclaw-agent), deploy em nuvem de um assistente self-hosted. Também mantenho o Ford (privado), meu assistente no WhatsApp e num dispositivo de voz de bolso que construí, para podcasts de estudo, pagamentos, finanças e notas de reunião. Todos criados em 2026, a maioria como aprendizado prático; ainda em estágio inicial e em evolução.
 
 ## Experiência
 
@@ -48,15 +48,16 @@ Outros projetos: [md.html](https://github.com/feliperun/md.html), documentos Mar
 
 Micromed Health - Florianópolis, Brasil - Jan 2026 até o presente
 
-- Construí e opero a Maia, agente de LLM interno no Slack (TypeScript, Mastra, Gemini, Cloud Run): tool calling sobre APIs de billing e ERP, RAG em quatro bases de conhecimento curadas (~420 documentos, pgvector) e aprovação humana para ações sensíveis. Troquei quatro microsserviços sempre ligados por RAG local para reduzir custo. Em 16 semanas, 43 pessoas de seis áreas fizeram mais de 1.100 perguntas; 70% voltaram em outra semana.
+- Construí e operei a Maia, agente de LLM no Slack (TypeScript, Mastra, Gemini, Cloud Run): tool calling sobre APIs de billing e ERP, RAG em quatro bases curadas (~420 documentos, pgvector) e aprovação humana para ações sensíveis. Chegou a 43 pessoas de seis áreas e mais de 1.100 perguntas; 70% voltaram em outra semana.
+- Conduzi a prova de conceito da nova arquitetura híbrida e offline-first, aprovada pela empresa: os produtos web acessam os equipamentos médicos na clínica e funcionam sem internet. A evidência roda de novo em Windows, macOS, Linux e nos principais navegadores.
 - Principal contribuidor do runtime de borda do Coreum (Rust) e do agente de interoperabilidade DICOM/HL7/FHIR, que ligam dispositivos médicos e apps legados das clínicas à nuvem.
-- IA clínica: conduzi o postmortem e a correção de reprocessamento no classificador de ECG por IA (redelivery do Pub/Sub, ~2x de custo) e implementei o critério de Peguero-Lo Presti para HVE no serviço de inferência de ECG.
+- IA clínica: conduzi o postmortem e a correção de reprocessamento no classificador de ECG (redelivery do Pub/Sub, ~2x de custo); implementei o critério de Peguero-Lo Presti para HVE.
 
 ### Head of Engineering
 
 Micromed Health - Florianópolis, Brasil - Mai 2022 a Dez 2025
 
-Liderei o Coreum e times de software, UX, nuvem, firmware, eletrônica e QA na modernização documentada pelo Google Cloud: múltiplos releases diários sem downtime, mais de 10 mil exames por dia.
+Liderei o Coreum e times de software, UX, nuvem, firmware, eletrônica e QA na modernização documentada pelo Google Cloud: releases diários sem downtime, mais de 10 mil exames por dia.
 
 ### Engineering Manager
 
@@ -102,7 +103,7 @@ Desenvolvi um visualizador DICOM desktop para TC, RM e ultrassom com C++, Qt e J
 
 ## Especialidades
 
-Agentes com LLM e tool calling, RAG / pgvector, Workflows com coding agents, TypeScript / React / Node.js, Rust, Python, Design de sistemas, Engenharia de produto, Google Cloud / AWS, CI/CD, DICOM / HL7 / FHIR, Liderança técnica
+Agentes com LLM e tool calling, RAG / pgvector, Evals de LLM, Coding agents, TypeScript / React / Node.js, Rust, Python, Design de sistemas, Engenharia de produto, Google Cloud / AWS, CI/CD, DICOM / HL7 / FHIR, Liderança técnica
 
 ## Formação
 

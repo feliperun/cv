@@ -518,7 +518,7 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)} · Resume</title>
-  <meta name="description" content="Resume of ${escapeHtml(title)}: senior/lead engineer and engineering leader specializing in AI engineering: agentic delivery harnesses, LLM tooling, cloud-native platforms, and open-source developer tools.">
+  <meta name="description" content="Resume of ${escapeHtml(title)}: senior product engineer in applied AI, building LLM agents and agent-first delivery for healthcare software that has to be reliable and auditable.">
   <link rel="icon" href="${favicon}">
   <link rel="canonical" href="${SITE}/">
   <link rel="alternate" type="text/markdown" hreflang="en" href="${SITE}/en.md" title="Resume as Markdown (English)">
@@ -706,9 +706,9 @@ for (const lang of ["en", "pt"]) {
 
 const llms = `# ${title}
 
-> Lead engineer and engineering leader specializing in AI engineering: agentic
-> delivery harnesses, LLM tooling, cloud-native platforms, and open-source
-> developer tools. Based in Florianópolis, SC, Brazil.
+> Senior product engineer in applied AI, building LLM agents and agent-first
+> delivery for healthcare software that has to be reliable and auditable. Based
+> in Florianópolis, SC, Brazil.
 
 The rendered page at ${SITE}/ carries both languages in one document plus
 inline styling; these files are the same resume as plain Markdown, one language
